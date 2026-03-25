@@ -1,0 +1,142 @@
+.wedding-footer {
+  padding: 60px 20px;
+  background: var(--blush);
+  text-align: center;
+  border-top: 1px solid rgba(183, 110, 121, 0.15);
+}
+
+.footer-ornament {
+  color: var(--rose-gold-light);
+  font-size: 0.9rem;
+  letter-spacing: 12px;
+  opacity: 0.6;
+  margin: 15px 0;
+}
+
+.footer-text {
+  font-family: var(--font-body);
+  color: var(--text-light);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.footer-names {
+  font-family: var(--font-script);
+  color: var(--rose-gold);
+  font-size: 2rem;
+  margin: 10px 0;
+}
+
+.footer-parents {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin: 25px 0;
+}
+
+.footer-parents-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-parents-label {
+  font-family: var(--font-body);
+  color: var(--text-light);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.footer-parents-names {
+  font-family: var(--font-heading);
+  color: var(--rose-gold);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.footer-hashtag {
+  font-family: var(--font-body);
+  color: var(--rose-gold-light);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .wedding-footer {
+    padding: 40px 15px;
+  }
+
+  .footer-names {
+    font-size: 1.6rem;
+  }
+
+  .footer-text {
+    font-size: 0.9rem;
+  }
+
+  .footer-ornament {
+    letter-spacing: 8px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .wedding-footer {
+    padding: 30px 12px;
+  }
+
+  .footer-names {
+    font-size: 1.4rem;
+  }
+
+  .footer-parents {
+    gap: 40px;
+  }
+
+  .footer-parents-names {
+    font-size: 1rem;
+  }
+
+  .footer-hashtag {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .wedding-footer {
+    padding: 25px 8px;
+  }
+
+  .footer-names {
+    font-size: 1.2rem;
+  }
+
+  .footer-text {
+    font-size: 0.8rem;
+  }
+
+  .footer-ornament {
+    letter-spacing: 5px;
+    font-size: 0.7rem;
+  }
+
+  .footer-parents {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .footer-parents-label {
+    font-size: 0.75rem;
+  }
+
+  .footer-parents-names {
+    font-size: 0.9rem;
+  }
+
+  .footer-hashtag {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+}

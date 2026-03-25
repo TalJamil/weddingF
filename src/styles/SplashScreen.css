@@ -1,0 +1,466 @@
+/* ===== Splash Screen Base ===== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ===== CURTAIN Animation ===== */
+.anim-curtain .curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+  background: #1a1a1a;
+}
+
+.anim-curtain .curtain-left {
+  left: 0;
+}
+
+.anim-curtain .curtain-right {
+  right: 0;
+}
+
+.anim-curtain .curtain-img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100vw;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.anim-curtain .curtain-left .curtain-img {
+  left: 0;
+}
+
+.anim-curtain .curtain-right .curtain-img {
+  right: 0;
+}
+
+.anim-curtain .curtain-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2520 50%, #1a1a1a 100%);
+}
+
+.anim-curtain .curtain-left .curtain-fallback {
+  background: linear-gradient(135deg, #2d2520 0%, #1a1a1a 100%);
+}
+
+.anim-curtain .curtain-right .curtain-fallback {
+  background: linear-gradient(235deg, #2d2520 0%, #1a1a1a 100%);
+}
+
+/* Curtain border decoration */
+.anim-curtain .curtain-left::after,
+.anim-curtain .curtain-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, #c8a97e, transparent);
+  z-index: 2;
+}
+
+.anim-curtain .curtain-left::after {
+  right: 0;
+}
+
+.anim-curtain .curtain-right::after {
+  left: 0;
+}
+
+/* Curtain opening animation */
+.anim-curtain.phase-opening .curtain-left,
+.anim-curtain.phase-confetti .curtain-left {
+  transform: translateX(-100%);
+}
+
+.anim-curtain.phase-opening .curtain-right,
+.anim-curtain.phase-confetti .curtain-right {
+  transform: translateX(100%);
+}
+
+/* ===== FADE Animation ===== */
+.anim-fade .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease;
+}
+
+.anim-fade.phase-opening .splash-panel,
+.anim-fade.phase-confetti .splash-panel {
+  opacity: 0;
+}
+
+/* ===== ZOOM Animation ===== */
+.anim-zoom .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.2s ease;
+}
+
+.anim-zoom.phase-opening .splash-panel,
+.anim-zoom.phase-confetti .splash-panel {
+  transform: scale(3);
+  opacity: 0;
+}
+
+/* ===== SLIDE Animation ===== */
+.anim-slide .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.anim-slide.phase-opening .splash-panel,
+.anim-slide.phase-confetti .splash-panel {
+  transform: translateY(-100%);
+}
+
+/* ===== BLUR Animation ===== */
+.anim-blur .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 1.2s ease, opacity 1.2s ease;
+  filter: blur(0);
+}
+
+.anim-blur.phase-opening .splash-panel,
+.anim-blur.phase-confetti .splash-panel {
+  filter: blur(30px);
+  opacity: 0;
+}
+
+/* ===== FLIP Animation ===== */
+.anim-flip {
+  perspective: 1500px;
+}
+
+.anim-flip .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease 0.4s;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.anim-flip.phase-opening .splash-panel,
+.anim-flip.phase-confetti .splash-panel {
+  transform: rotateY(180deg);
+  opacity: 0;
+}
+
+/* ===== SPLIT Animation ===== */
+.anim-split .split-piece {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  overflow: hidden;
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease 0.4s;
+}
+
+.anim-split .split-top-left {
+  top: 0;
+  left: 0;
+}
+
+.anim-split .split-top-right {
+  top: 0;
+  right: 0;
+}
+
+.anim-split .split-bottom-left {
+  bottom: 0;
+  left: 0;
+}
+
+.anim-split .split-bottom-right {
+  bottom: 0;
+  right: 0;
+}
+
+.anim-split .split-img {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.anim-split .split-top-left .split-img {
+  top: 0;
+  left: 0;
+}
+
+.anim-split .split-top-right .split-img {
+  top: 0;
+  right: 0;
+}
+
+.anim-split .split-bottom-left .split-img {
+  bottom: 0;
+  left: 0;
+}
+
+.anim-split .split-bottom-right .split-img {
+  bottom: 0;
+  right: 0;
+}
+
+.anim-split .split-piece .curtain-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2520 50%, #1a1a1a 100%);
+}
+
+.anim-split.phase-opening .split-top-left,
+.anim-split.phase-confetti .split-top-left {
+  transform: translate(-100%, -100%) rotate(-15deg);
+  opacity: 0;
+}
+
+.anim-split.phase-opening .split-top-right,
+.anim-split.phase-confetti .split-top-right {
+  transform: translate(100%, -100%) rotate(15deg);
+  opacity: 0;
+}
+
+.anim-split.phase-opening .split-bottom-left,
+.anim-split.phase-confetti .split-bottom-left {
+  transform: translate(-100%, 100%) rotate(15deg);
+  opacity: 0;
+}
+
+.anim-split.phase-opening .split-bottom-right,
+.anim-split.phase-confetti .split-bottom-right {
+  transform: translate(100%, 100%) rotate(-15deg);
+  opacity: 0;
+}
+
+/* ===== SPIRAL Animation ===== */
+.anim-spiral .splash-panel {
+  position: absolute;
+  inset: 0;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease 0.3s;
+}
+
+.anim-spiral.phase-opening .splash-panel,
+.anim-spiral.phase-confetti .splash-panel {
+  transform: rotate(360deg) scale(0);
+  opacity: 0;
+}
+
+/* ===== Splash Content Shared ===== */
+.splash-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.splash-fallback-content {
+  text-align: center;
+  color: #c8a97e;
+}
+
+.splash-fallback-content h2 {
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin: 16px 0;
+  color: #c8a97e;
+}
+
+.splash-ornament {
+  font-size: 14px;
+  letter-spacing: 12px;
+  color: rgba(200, 169, 126, 0.5);
+}
+
+/* ===== Confetti ===== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  animation: confetti-fall linear forwards;
+  opacity: 0.9;
+}
+
+.shape-0 {
+  border-radius: 2px;
+}
+
+.shape-1 {
+  border-radius: 50%;
+}
+
+.shape-2 {
+  border-radius: 1px;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ===== Phase: done — hide everything ===== */
+.splash-screen.phase-done {
+  display: none;
+}
+
+/* ===== Fireworks (Fountain Sparklers) ===== */
+.fireworks-container {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fountain-base {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c8a97e;
+  transform: translateX(-50%);
+  box-shadow: 0 0 12px 4px rgba(200, 169, 126, 0.6), 0 0 24px 8px rgba(253, 230, 138, 0.3);
+  animation: fountain-glow 0.4s ease-out forwards;
+}
+
+.fountain-spark {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  animation: spark-rise ease-out forwards infinite;
+  box-shadow: 0 0 4px 1px rgba(200, 169, 126, 0.5);
+}
+
+@keyframes fountain-glow {
+  0% {
+    opacity: 0;
+    box-shadow: 0 0 4px 2px rgba(200, 169, 126, 0.2);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 12px 4px rgba(200, 169, 126, 0.6), 0 0 24px 8px rgba(253, 230, 138, 0.3);
+  }
+}
+
+@keyframes spark-rise {
+  0% {
+    transform: translateX(-50%) translateY(0) translateX(0);
+    opacity: 1;
+  }
+  20% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-50%) translateY(calc(-1 * var(--height))) translateX(var(--spread-x));
+    opacity: 0;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .splash-fallback-content h2 {
+    font-size: clamp(22px, 5vw, 36px);
+    letter-spacing: 1px;
+    margin: 12px 0;
+  }
+
+  .splash-ornament {
+    font-size: 12px;
+    letter-spacing: 8px;
+  }
+
+  .anim-curtain .curtain-left::after,
+  .anim-curtain .curtain-right::after {
+    width: 2px;
+  }
+
+  .confetti-piece {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 480px) {
+  .splash-fallback-content h2 {
+    font-size: clamp(18px, 5vw, 28px);
+    margin: 8px 0;
+  }
+
+  .splash-ornament {
+    font-size: 10px;
+    letter-spacing: 6px;
+  }
+
+  .anim-curtain .curtain-left::after,
+  .anim-curtain .curtain-right::after {
+    width: 1px;
+  }
+}
+
+@media (max-width: 320px) {
+  .splash-fallback-content h2 {
+    font-size: clamp(16px, 5vw, 22px);
+  }
+
+  .splash-ornament {
+    font-size: 9px;
+    letter-spacing: 4px;
+  }
+}
