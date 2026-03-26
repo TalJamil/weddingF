@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import '../styles/EventDetails.css';
 import { useLanguage } from './LanguageContext';
 
 function EventDetails({ config }) {
   const { t, lang } = useLanguage();
+  const [showNavOptions, setShowNavOptions] = useState(false);
   const tr = (field) => {
     if (lang !== 'he') return config?.translations?.[lang]?.[field] || null;
     return config?.[field];
@@ -37,14 +39,34 @@ function EventDetails({ config }) {
         <h3>{t.event.venueTitle}</h3>
         <p className="venue-name">{tr('venueName') || t.event.venueName}</p>
         <p className="venue-address">{tr('venueAddress') || t.event.venueAddress}</p>
-        <a
-          className="venue-link"
-          href={config?.venueMapUrl || "https://www.google.com/maps/place/%D7%95%D7%95%D7%90%D7%9C%D7%99+-+%D7%90%D7%95%D7%9C%D7%9D+%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D+%D7%95%D7%9B%D7%A0%D7%A1%D7%99%D7%9D+%D7%91%D7%A9%D7%A8%D7%95%D7%9F%E2%80%AD/@32.1882984,34.9553532,17z"}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {t.event.navigate}
-        </a>
+        <div className="nav-buttons-wrapper">
+          <button
+            className="venue-link"
+            onClick={() => setShowNavOptions(!showNavOptions)}
+          >
+            {t.event.navigate}
+          </button>
+          {showNavOptions && (
+            <div className="nav-options">
+              <a
+                className="nav-option waze"
+                href={config?.venueWazeUrl || `https://waze.com/ul?ll=32.1882984,34.9553532&navigate=yes`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Waze 🚗
+              </a>
+              <a
+                className="nav-option google"
+                href={config?.venueMapUrl || `https://www.google.com/maps/dir/?api=1&destination=32.1882984,34.9553532`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps 🗺️
+              </a>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
