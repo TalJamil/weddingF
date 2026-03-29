@@ -73,6 +73,7 @@ function RsvpForm() {
     const body = JSON.stringify({
       status,
       numberOfGuests: Number(formData.guests),
+      blessing: formData.message || '',
     });
     const headers = { 'Content-Type': 'application/json' };
 
