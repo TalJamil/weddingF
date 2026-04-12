@@ -4,7 +4,10 @@ import translations from '../translations';
 const LanguageContext = createContext();
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('he');
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  const initialLang = ['he', 'en', 'it'].includes(urlLang) ? urlLang : 'he';
+  const [lang, setLang] = useState(initialLang);
   const t = translations[lang];
 
   return (
