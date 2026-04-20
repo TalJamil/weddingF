@@ -15,22 +15,25 @@ function EventDetails({ config }) {
       <h2 className="section-title">{t.event.title}</h2>
       <div className="details-container">
         <div className="detail-card">
-          <div className="detail-icon">🕐</div>
+          <div className="detail-icon-wrap">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </div>
           <h3>{tr('receptionTitle') || t.event.reception}</h3>
-          <p>{config?.receptionTime || '18:00'}</p>
-          <p className="detail-desc">{tr('receptionDesc') || t.event.receptionDesc}</p>
+          <div className="detail-divider" />
+          <p className="detail-time">{config?.receptionTime || '18:00'}</p>
         </div>
-        <div className="detail-card">
-          <div className="detail-icon">✡️</div>
+        <div className="detail-card featured">
+          <div className="detail-icon-wrap">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polygon points="12,2 14.6,8.2 21,8.7 16,13 17.6,19.3 12,16 6.4,19.3 8,13 3,8.7 9.4,8.2" />
+            </svg>
+          </div>
           <h3>{tr('ceremonyTitle') || t.event.ceremony}</h3>
-          <p>{config?.ceremonyTime || '19:30'}</p>
-          <p className="detail-desc">{tr('ceremonyDesc') || t.event.ceremonyDesc}</p>
-        </div>
-        <div className="detail-card">
-          <div className="detail-icon">🎉</div>
-          <h3>{tr('partyTitle') || t.event.party}</h3>
-          <p>{config?.partyTime || '20:00'}</p>
-          <p className="detail-desc">{tr('partyDesc') || t.event.partyDesc}</p>
+          <div className="detail-divider" />
+          <p className="detail-time">{config?.ceremonyTime || '19:30'}</p>
         </div>
       </div>
 
