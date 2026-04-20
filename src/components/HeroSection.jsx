@@ -190,10 +190,11 @@ function HeroSection({ config }) {
         </g>
       </svg>
 
+      {lang === 'he' && (
+        <div className="bsd-mark" aria-hidden="true">בס"ד</div>
+      )}
+
       <div className="hero-content">
-        {lang === 'he' && (
-          <div className="bsd-mark" aria-hidden="true">בס"ד</div>
-        )}
         <div className="ornament top-ornament">✦ ✦ ✦</div>
         <p className="hero-subtitle">{tr('heroSubtitle') || t.hero.subtitle}</p>
         <h1 className="couple-names">

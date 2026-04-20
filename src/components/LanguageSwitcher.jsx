@@ -2,9 +2,9 @@ import { useLanguage } from './LanguageContext';
 import '../styles/LanguageSwitcher.css';
 
 const languages = [
-  { code: 'he', label: 'עברית', flag: '🇮🇱' },
-  { code: 'en', label: 'English', flag: '🇬🇧' },
-  { code: 'it', label: 'Italiano', flag: '🇮🇹' },
+  { code: 'he', label: 'עברית', flag: 'il' },
+  { code: 'en', label: 'English', flag: 'gb' },
+  { code: 'it', label: 'Italiano', flag: 'it' },
 ];
 
 function LanguageSwitcher() {
@@ -20,7 +20,13 @@ function LanguageSwitcher() {
           title={label}
           aria-label={label}
         >
-          <span className="lang-flag">{flag}</span>
+          <img
+            className="lang-flag"
+            src={`https://flagcdn.com/w40/${flag}.png`}
+            srcSet={`https://flagcdn.com/w80/${flag}.png 2x`}
+            alt=""
+          />
+          <span className="lang-label">{label}</span>
         </button>
       ))}
     </div>
