@@ -95,14 +95,14 @@
 
 .bsd-mark {
   position: absolute;
-  top: 22px;
-  right: 28px;
+  top: 40px;
+  right: 160px;
   font-family: var(--font-heading, serif);
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-weight: 500;
   color: var(--rose-gold, #b76e79);
   letter-spacing: 3px;
-  opacity: 0.85;
+  opacity: 0.9;
   direction: rtl;
   pointer-events: none;
   user-select: none;
@@ -111,8 +111,8 @@
 
 @media (max-width: 768px) {
   .bsd-mark {
-    top: 14px;
-    right: 16px;
+    top: 24px;
+    right: 80px;
     font-size: 1.2rem;
   }
 }
