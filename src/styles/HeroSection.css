@@ -90,6 +90,29 @@
   z-index: 1;
   padding: 40px;
   animation: fadeInUp 1.5s ease-out;
+  position: relative;
+}
+
+.bsd-mark {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  font-family: var(--font-heading, serif);
+  font-size: 1rem;
+  color: var(--rose-gold, #b76e79);
+  letter-spacing: 2px;
+  opacity: 0.75;
+  direction: rtl;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .bsd-mark {
+    top: 10px;
+    right: 14px;
+    font-size: 0.9rem;
+  }
 }
 
 .ornament {

@@ -15,34 +15,30 @@
 .lang-btn {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
+  justify-content: center;
+  padding: 6px 10px;
   border: none;
-  border-radius: 20px;
+  border-radius: 50%;
   background: transparent;
   cursor: pointer;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-medium);
   transition: all 0.3s ease;
+  width: 38px;
+  height: 38px;
 }
 
 .lang-btn:hover {
   background: var(--blush-light);
-  color: var(--rose-gold);
+  transform: scale(1.08);
 }
 
 .lang-btn.active {
   background: var(--rose-gold);
-  color: white;
+  box-shadow: 0 2px 8px rgba(183, 110, 121, 0.35);
 }
 
 .lang-flag {
-  font-size: 1.1rem;
-}
-
-.lang-label {
-  font-weight: 600;
+  font-size: 1.3rem;
+  line-height: 1;
 }
 
 @media (max-width: 768px) {

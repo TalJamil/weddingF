@@ -2,9 +2,9 @@ import { useLanguage } from './LanguageContext';
 import '../styles/LanguageSwitcher.css';
 
 const languages = [
-  { code: 'he', label: 'עברית' },
-  { code: 'en', label: 'English' },
-  { code: 'it', label: 'Italiano' },
+  { code: 'he', label: 'עברית', flag: '🇮🇱' },
+  { code: 'en', label: 'English', flag: '🇬🇧' },
+  { code: 'it', label: 'Italiano', flag: '🇮🇹' },
 ];
 
 function LanguageSwitcher() {
@@ -17,9 +17,10 @@ function LanguageSwitcher() {
           key={code}
           className={`lang-btn ${lang === code ? 'active' : ''}`}
           onClick={() => setLang(code)}
+          title={label}
+          aria-label={label}
         >
           <span className="lang-flag">{flag}</span>
-          <span className="lang-label">{label}</span>
         </button>
       ))}
     </div>
