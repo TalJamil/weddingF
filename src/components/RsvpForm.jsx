@@ -6,10 +6,10 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 function RsvpForm() {
   const { t } = useLanguage();
-  const [guestId, setGuestId] = useState(null);
-  const [guestPhone, setGuestPhone] = useState(null);
+  const [guestToken, setGuestToken] = useState(null);
   const [guestName, setGuestName] = useState('');
   const [loading, setLoading] = useState(true);
+  const [tokenInvalid, setTokenInvalid] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     guests: '1',
@@ -18,20 +18,21 @@ function RsvpForm() {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  // קריאת phone או guestId מה-URL ושליפת שם המוזמן מהשרת
+  // קריאת token מה-URL ושליפת שם המוזמן מהשרת
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const phone = params.get('phone');
-    const id = params.get('guestId');
+    const token = params.get('token');
 
-    if (phone) {
-      setGuestPhone(phone);
-      fetch(`${API_URL}/guests/by-phone/${encodeURIComponent(phone)}`)
-        .then((res) => res.json())
+    if (token) {
+      setGuestToken(token);
+      fetch(`${API_URL}/guests/by-token/${encodeURIComponent(token)}`)
+        .then((res) => {
+          if (!res.ok) throw new Error('not found');
+          return res.json();
+        })
         .then((data) => {
           if (data.fullName) {
             setGuestName(data.fullName);
-            setGuestId(data._id);
             setFormData((prev) => ({
               ...prev,
               name: data.fullName,
@@ -39,24 +40,7 @@ function RsvpForm() {
             }));
           }
         })
-        .catch(() => {})
-        .finally(() => setLoading(false));
-    } else if (id) {
-      setGuestId(id);
-      fetch(`${API_URL}/guests/${encodeURIComponent(id)}`)
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.fullName) {
-            setGuestName(data.fullName);
-            setGuestPhone(data.phone);
-            setFormData((prev) => ({
-              ...prev,
-              name: data.fullName,
-              guests: String(data.numberOfGuests || 1),
-            }));
-          }
-        })
-        .catch(() => {})
+        .catch(() => setTokenInvalid(true))
         .finally(() => setLoading(false));
     } else {
       setLoading(false);
@@ -69,6 +53,7 @@ function RsvpForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!guestToken) return;
     const status = formData.attending === 'yes' ? 'מאושר' : 'לא מגיע';
     const body = JSON.stringify({
       status,
@@ -78,15 +63,9 @@ function RsvpForm() {
     const headers = { 'Content-Type': 'application/json' };
 
     try {
-      if (guestPhone) {
-        await fetch(`${API_URL}/guests/by-phone/${encodeURIComponent(guestPhone)}/rsvp`, {
-          method: 'PATCH', headers, body,
-        });
-      } else if (guestId) {
-        await fetch(`${API_URL}/guests/${encodeURIComponent(guestId)}/rsvp`, {
-          method: 'PATCH', headers, body,
-        });
-      }
+      await fetch(`${API_URL}/guests/by-token/${encodeURIComponent(guestToken)}/rsvp`, {
+        method: 'PATCH', headers, body,
+      });
     } catch {}
     setSubmitted(true);
   };
@@ -99,6 +78,18 @@ function RsvpForm() {
           <h2>{t.rsvp.thankYou}</h2>
           <p>{t.rsvp.received}</p>
           <p>{t.rsvp.seeYou}</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (tokenInvalid) {
+    return (
+      <section className="rsvp-section">
+        <div className="rsvp-success">
+          <div className="success-icon">⚠️</div>
+          <h2>{t.rsvp.linkInvalid || 'הקישור אינו תקף'}</h2>
+          <p>{t.rsvp.linkInvalidDesc || 'נא לפנות למארגני האירוע'}</p>
         </div>
       </section>
     );
