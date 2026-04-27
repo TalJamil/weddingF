@@ -10,6 +10,8 @@ function RsvpForm() {
   const [guestName, setGuestName] = useState('');
   const [loading, setLoading] = useState(true);
   const [tokenInvalid, setTokenInvalid] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
     name: '',
     guests: '1',
@@ -54,7 +56,13 @@ function RsvpForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!guestToken) return;
-    const status = formData.attending === 'yes' ? 'מאושר' : 'לא מגיע';
+    if (!formData.attending) {
+      setSubmitError(t.rsvp?.errorRequired || 'נא לבחור האם אתם מגיעים');
+      return;
+    }
+    // מיפוי: yes -> מאושר | no -> לא מגיע | maybe -> ממתין
+    const statusMap = { yes: 'מאושר', no: 'לא מגיע', maybe: 'ממתין' };
+    const status = statusMap[formData.attending] || 'ממתין';
     const body = JSON.stringify({
       status,
       numberOfGuests: Number(formData.guests),
@@ -62,12 +70,25 @@ function RsvpForm() {
     });
     const headers = { 'Content-Type': 'application/json' };
 
+    setSubmitting(true);
+    setSubmitError('');
     try {
-      await fetch(`${API_URL}/guests/by-token/${encodeURIComponent(guestToken)}/rsvp`, {
+      const res = await fetch(`${API_URL}/guests/by-token/${encodeURIComponent(guestToken)}/rsvp`, {
         method: 'PATCH', headers, body,
       });
-    } catch {}
-    setSubmitted(true);
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || `HTTP ${res.status}`);
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        (t.rsvp?.errorSave || 'שגיאה בשמירה — הנתונים לא נשמרו. נסה שוב.') +
+        (err?.message ? ` (${err.message})` : '')
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -184,8 +205,21 @@ function RsvpForm() {
             rows="3"
           />
         </div>
-        <button type="submit" className="submit-btn">
-          {t.rsvp.submit}
+        {submitError && (
+          <div style={{
+            padding: '12px 16px',
+            background: '#fee2e2',
+            color: '#991b1b',
+            borderRadius: 8,
+            margin: '12px 0',
+            border: '1px solid #fecaca',
+            textAlign: 'center'
+          }}>
+            {submitError}
+          </div>
+        )}
+        <button type="submit" className="submit-btn" disabled={submitting}>
+          {submitting ? (t.rsvp?.sending || 'שולח...') : t.rsvp.submit}
         </button>
       </form>
     </section>
