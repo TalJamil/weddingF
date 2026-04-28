@@ -203,7 +203,13 @@ function RsvpForm() {
             onChange={handleChange}
             placeholder={t.rsvp.blessingPlaceholder}
             rows="3"
+            maxLength={1000}
           />
+          {formData.message?.length > 0 && (
+            <div style={{ fontSize: 11, color: '#888', textAlign: 'end', marginTop: 4 }}>
+              {formData.message.length} / 1000
+            </div>
+          )}
         </div>
         {submitError && (
           <div style={{

@@ -44,6 +44,10 @@ const translations = {
       thankYou: 'תודה רבה!',
       received: 'קיבלנו את האישור שלכם',
       seeYou: 'נשמח לראותכם באירוע',
+      sending: 'שולח...',
+      errorRequired: 'נא לבחור האם אתם מגיעים',
+      errorSave: 'שגיאה בשמירה — הנתונים לא נשמרו. נסה שוב.',
+      tokenInvalid: 'לינק לא תקין. נא לבקש לינק חדש מהזוג.',
     },
     footer: {
       text: 'נשמח לראותכם חוגגים איתנו',
@@ -100,6 +104,10 @@ const translations = {
       thankYou: 'Thank you!',
       received: "We've received your RSVP",
       seeYou: 'We look forward to seeing you',
+      sending: 'Sending...',
+      errorRequired: 'Please choose whether you are attending',
+      errorSave: 'Error saving — your response was not saved. Please try again.',
+      tokenInvalid: 'Invalid link. Please request a new link.',
     },
     footer: {
       text: "We can't wait to celebrate with you",
@@ -156,6 +164,10 @@ const translations = {
       thankYou: 'Grazie mille!',
       received: 'Abbiamo ricevuto la vostra conferma',
       seeYou: "Non vediamo l'ora di vedervi",
+      sending: 'Invio in corso...',
+      errorRequired: 'Per favore, indicate se parteciperete',
+      errorSave: 'Errore durante il salvataggio — la risposta non è stata salvata. Riprovate.',
+      tokenInvalid: 'Link non valido. Richiedete un nuovo link.',
     },
     footer: {
       text: 'Non vediamo l\'ora di festeggiare con voi',
